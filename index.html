@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERST Architects</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #fff;
+  }
+
+  /* --u equals one design pixel. Portrait design: 1080 x 1920. */
+  .canvas {
+    --u: min(calc(100vw / 1080), calc(100vh / 1920));
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .canvas div { position: absolute; }
+
+  .canvas .group { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+  .canvas .top-right   { top: 0;    right: 0; --w: 390; --h: 479; }
+  .canvas .bottom-left { bottom: 0; left: 0;  --w: 354; --h: 540; }
+
+  .group div {
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+  }
+
+  .canvas .grey  { background: #e1e1e1; }
+  .canvas .frame { border: calc(3 * var(--u)) solid #e1e1e1; }
+  .canvas .peach { background: #fef4e9; }
+  .canvas .edge  { left: 0; top: 0; bottom: 0; width: 1px; background: #222; }
+
+  /* thin pink guide lines (kept at least 1px so they don't vanish) */
+  .canvas .h { height: max(1px, calc(1 * var(--u))); background: rgba(240, 150, 150, .18); }
+  .canvas .v { width:  max(1px, calc(1 * var(--u))); background: rgba(240, 150, 150, .18); }
+
+  .url {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    color: #666;
+    font: 100 calc(42 * var(--u)) / 1.2 "Lato", "Helvetica Neue", sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Landscape: the original 1646 x 938 layout */
+  @media (orientation: landscape) {
+    .canvas { --u: min(calc(100vw / 1646), calc(100vh / 938)); }
+    .url { bottom: calc(16 * var(--u)); font-size: calc(46 * var(--u)); }
+  }
+
+  /* ---------- Centre drawing ---------- */
+  .drawing {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(640 * var(--u));
+    height: auto;
+    overflow: visible;
+  }
+  @media (orientation: landscape) {
+    .drawing { width: calc(536 * var(--u)); }
+  }
+
+  .draw {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    animation: draw var(--time) ease-in-out var(--start) forwards;
+  }
+  .fill {
+    fill-opacity: 0;
+    animation:
+      draw var(--time) ease-in-out var(--start) forwards,
+      fill .5s ease var(--fill-at) forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fill { to { fill-opacity: 1; } }
+
+  /* show the finished drawing to people who turn animations off */
+  @media (prefers-reduced-motion: reduce) {
+    .draw { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
+  }
+
+  /* after drawing: move up, then the name bounces in */
+  .art {
+    transform: translateY(42px);
+    animation: lift .9s cubic-bezier(.45, 0, .25, 1) 7.3s forwards;
+  }
+  @keyframes lift { to { transform: translateY(0); } }
+
+  .letter {
+    opacity: 0;
+    animation: bounce .7s ease-out var(--start) forwards;
+  }
+  @keyframes bounce {
+    0%   { opacity: 0; transform: translateY(45px); }
+    55%  { opacity: 1; transform: translateY(-12px); }
+    78%  { opacity: 1; transform: translateY(5px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .art { animation: none; transform: none; }
+    .letter { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<main class="canvas">
+
+  <div class="group top-right">
+  <!-- Top-right group -->
+  <div class="grey"  style="--x:78.5; --y:0;   --w:41;    --h:219"></div>
+  <div class="frame" style="--x:30;   --y:231; --w:365;   --h:106"></div>
+  <div class="grey"  style="--x:78.5; --y:353; --w:41;    --h:71"></div>
+  <div class="grey"  style="--x:119.5; --y:383; --w:270.5; --h:41"></div>
+  <div class="h" style="--x:0; --y:223; --w:390; --h:1"></div>
+  <div class="h" style="--x:0; --y:347; --w:390; --h:1"></div>
+  <div class="h" style="--x:0; --y:402; --w:390; --h:1"></div>
+  <div class="v" style="--x:97; --y:0;   --w:1;   --h:479"></div>
+  </div>
+
+  <div class="group bottom-left">
+  <!-- Bottom-left group -->
+  <div class="grey"  style="--x:0;   --y:71; --w:147;   --h:38"></div>
+  <div class="peach" style="--x:147; --y:28; --w:186;   --h:186"></div>
+  <div class="grey"  style="--x:267; --y:214; --w:37.5;  --h:126"></div>
+  <div class="frame" style="--x:-3;  --y:351; --w:175.5; --h:98"></div>
+  <div class="grey"  style="--x:267; --y:464; --w:37.5;  --h:27"></div>
+  <div class="grey"  style="--x:0;   --y:491; --w:304.5; --h:38"></div>
+  <div class="v" style="--x:179; --y:0; --w:1;   --h:540"></div>
+  <div class="v" style="--x:285; --y:0; --w:1;   --h:540"></div>
+  <div class="h" style="--x:0;   --y:86; --w:354; --h:1"></div>
+  <div class="h" style="--x:0;   --y:344; --w:354; --h:1"></div>
+  <div class="h" style="--x:0;   --y:458; --w:354; --h:1"></div>
+  <div class="h" style="--x:0;   --y:509; --w:354; --h:1"></div>
+  </div>
+
+  <!-- Thin dark line on the left edge -->
+  <div class="edge"></div>
+
+  <!-- Centre drawing: 1. black square  2. orange box  3. white box  4. red lines -->
+  <svg class="drawing" viewBox="40 31 195 261" role="img" aria-label="ERST Architects">
+    <g class="art">
+    <g fill="none" stroke="#3a3a3a" stroke-width="11.7" stroke-linejoin="miter">
+      <path class="draw" pathLength="1" d="M79.85 135.5 V58.5 H208.75 V135.5" style="--start:.3s; --time:1.4s"/>
+      <path class="draw" pathLength="1" d="M208.75 173.4 V187.3 H79.85 V173.4" style="--start:1.7s; --time:.8s"/>
+    </g>
+
+    <path class="draw fill" pathLength="1" d="M165.8 39 H223 V96.3 H165.8 Z"
+          fill="#fbbd62" stroke="#fbbd62" stroke-width=".6"
+          style="--start:2.5s; --time:.7s; --fill-at:3.1s"/>
+
+    <path class="draw fill" pathLength="1" d="M60.5 139.4 H173.5 V168.5 H60.5 Z"
+          fill="#fff" stroke="#6a6a6a" stroke-width="1"
+          style="--start:3.5s; --time:.8s; --fill-at:4.1s"/>
+
+    <g fill="none" stroke="#ed1f27" stroke-opacity=".38" stroke-width="1">
+      <path class="draw" pathLength="1" d="M51.2 57.5 L230 57.5" style="--start:4.40s; --time:.6s"/>
+      <path class="draw" pathLength="1" d="M51.2 136.5 L230 136.5" style="--start:4.75s; --time:.6s"/>
+      <path class="draw" pathLength="1" d="M51.2 172 L230 172" style="--start:5.10s; --time:.6s"/>
+      <path class="draw" pathLength="1" d="M51.2 187.5 L230 187.5" style="--start:5.45s; --time:.6s"/>
+      <path class="draw" pathLength="1" d="M79.5 31 L79.5 208" style="--start:5.80s; --time:.6s"/>
+      <path class="draw" pathLength="1" d="M176.5 31 L176.5 208" style="--start:6.15s; --time:.6s"/>
+      <path class="draw" pathLength="1" d="M208.5 31 L208.5 208" style="--start:6.50s; --time:.6s"/>
+    </g>
+    </g>
+
+    <!-- ERST ARCHITECTS, drawn as shapes so no font is needed -->
+    <g transform="translate(11.1 202.6) scale(.2)" fill="var(--name)" style="--name:#fbbd62">
+      <g class="letter" style="--start:7.90s"><path d="M203 67h33v258h-33Z"/><path d="M261 67h100v28h-100Z"/><path d="M261 181h77v27h-77Z"/><path d="M261 297h100v28h-100Z"/></g>
+      <g class="letter" style="--start:8.04s"><path d="M451 67h34v258h-34Z"/><path d="M509 81H552C590 81 607 105 607 138C607 176 582 204 540 204H509" fill="none" stroke="var(--name)" stroke-width="28"/><path d="M521 212L558 208L641 325H603Z"/></g>
+      <g class="letter" style="--start:8.18s"><path d="M849 99C832 86 808 79 783 79C746 79 723 99 723 131C723 165 752 176 786 188C826 202 849 217 849 253C849 290 820 312 779 312C749 312 725 302 707 286" fill="none" stroke="var(--name)" stroke-width="30"/></g>
+      <g class="letter" style="--start:8.32s"><path d="M919 67h64v28h-64Z"/><path d="M1006 67h114v28h-114Z"/><path d="M1006 67h33v258h-33Z"/></g>
+      <g class="letter" style="--start:8.60s"><path d="M148 445L176 371L205 445M170 420H193" fill="none" stroke="var(--name)" stroke-width="9"/></g>
+      <g class="letter" style="--start:8.66s"><path d="M261 370V445M272 374.5H284C310 374.5 310 409 284 409H272M284 409L307 445" fill="none" stroke="var(--name)" stroke-width="9"/></g>
+      <g class="letter" style="--start:8.72s"><path d="M409 384C401 377 394 374 385 374C370 374 361 389 361 408C361 427 370 441 385 441C394 441 402 438 409 431" fill="none" stroke="var(--name)" stroke-width="9"/></g>
+      <g class="letter" style="--start:8.78s"><path d="M470 370V445M522 370V397M522 414V445M480 408H522" fill="none" stroke="var(--name)" stroke-width="9"/></g>
+      <g class="letter" style="--start:8.84s"><path d="M580 370h14v75h-14Z"/></g>
+      <g class="letter" style="--start:8.90s"><path d="M646 374.5H665M672 374.5H701M677 374V445" fill="none" stroke="var(--name)" stroke-width="9"/></g>
+      <g class="letter" style="--start:8.96s"><path d="M754 370V445M764 374.5H793M764 406H789M764 440.5H795" fill="none" stroke="var(--name)" stroke-width="9"/></g>
+      <g class="letter" style="--start:9.02s"><g transform="translate(485 0)"><path d="M409 384C401 377 394 374 385 374C370 374 361 389 361 408C361 427 370 441 385 441C394 441 402 438 409 431" fill="none" stroke="var(--name)" stroke-width="9"/></g></g>
+      <g class="letter" style="--start:9.08s"><path d="M948 374.5H967M974 374.5H1004M979 374V445" fill="none" stroke="var(--name)" stroke-width="9"/></g>
+      <g class="letter" style="--start:9.14s"><path d="M1093 380C1087 376 1081 374 1073 374C1061 374 1053 381 1053 390C1053 402 1064 404 1074 407C1087 412 1095 416 1095 425C1095 435 1086 441 1073 441C1064 441 1056 438 1050 433" fill="none" stroke="var(--name)" stroke-width="9"/></g>
+    </g>
+  </svg>
+
+  <a class="url" href="https://www.erstarchitects.com">www.erstarchitects.com</a>
+</main>
+
+<!-- ERST add-on: paste this whole block just before </body> -->
+<style>
+  /* 1. logo leaves through the top, 2. name takes its place */
+  .exit { animation: exit 1.2s cubic-bezier(.6, 0, .3, 1) 10.2s forwards; }
+  .rise { animation: rise 1.2s cubic-bezier(.6, 0, .3, 1) 10.2s forwards; }
+  @keyframes exit {
+    99%  { visibility: visible; }
+    100% { transform: translateY(-700px); visibility: hidden; }
+  }
+  /* a bigger number lifts the name higher */
+  @keyframes rise { to { transform: translateY(-210px); } }
+
+  /* 3. three contact cards, always side by side */
+  .cards {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translateX(-50%);
+    width: min(92vw, max(calc(900 * var(--u)), 640px));
+    /* always one row of three, on every screen size */
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    gap: clamp(18px, 4vw, 56px);
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-weight: 300;
+    text-align: center;
+  }
+  .card {
+    flex: 1 1 0;
+    min-width: 0;
+    position: relative;
+    background: #fff;
+    padding: clamp(14px, 2vw, 28px) 4px 48px;
+    color: #3a3a3a;
+    font-size: clamp(10.5px, 1.4vw, 15px);
+    line-height: 1.9;
+    animation: card .7s cubic-bezier(.2, .8, .3, 1.25) var(--delay) both;
+  }
+  /* drafting lines that run slightly past each corner */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    pointer-events: none;
+    background:
+      linear-gradient(#9a9a9a, #9a9a9a) 0 4px / 100% 1px,
+      linear-gradient(#9a9a9a, #9a9a9a) 0 calc(100% - 4px) / 100% 1px,
+      linear-gradient(#9a9a9a, #9a9a9a) 4px 0 / 1px 100%,
+      linear-gradient(#9a9a9a, #9a9a9a) calc(100% - 4px) 0 / 1px 100%;
+    background-repeat: no-repeat;
+  }
+  /* small elevation sketch standing on the bottom edge */
+  .card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 40px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' fill='none' stroke='%23777' stroke-width='.8'%3E%3Cpath d='M0 38H200M14 40V22L30 11L46 22V40M24 38V28H35V38M52 40V14H84V38M58 20H64M71 20H78M58 27H64M71 27H78M126 40V24H160V38M122 25L144 17L164 25M168 40V6H186V40M168 14H186M168 22H186M168 30H186'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+  }
+  .card h2 { font-size: 1.25em; font-weight: 300; line-height: 1.3; margin-bottom: 8px; }
+  .card ul { list-style: none; margin-top: 8px; }
+  .card a  { color: #666; text-decoration: none; }
+  .card a:hover, .card a:focus-visible { color: #ed1f27; text-decoration: underline; }
+
+  @media (orientation: landscape) {
+    .cards { top: 38%; }
+  }
+
+  @keyframes card {
+    from { opacity: 0; visibility: hidden; transform: translateY(40px) scale(.9); }
+    to   { opacity: 1; visibility: visible; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .exit { animation: none; visibility: hidden; }
+    .rise { animation: none; transform: translateY(-210px); }
+    .card { animation: none; }
+  }
+
+  /* breathing room between cards */
+  .cards { width: min(88vw, 1040px); gap: clamp(32px, 6vw, 80px); }
+  .card ul { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 14px; }
+
+  /* phones: not enough width for three, so one per row */
+  @media (max-width: 600px) and (orientation: portrait) {
+    .cards { top: 40%; width: min(76vw, 300px); grid-template-columns: 1fr; gap: 22px; }
+    .card { padding: 10px 4px 34px; line-height: 1.6; }
+    .card h2 { margin-bottom: 2px; }
+    .card ul { margin-top: 2px; }
+    .card::after { height: 28px; }
+  }
+</style>
+
+<script>
+(() => {
+  const canvas = document.querySelector('.canvas');
+  const svg = canvas.querySelector('.drawing');
+
+  // Wrap a group so the new movement doesn't override its existing transform
+  const wrap = (el, name) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', name);
+    el.replaceWith(g);
+    g.appendChild(el);
+  };
+  wrap(svg.querySelector(':scope > .art'), 'exit');
+  wrap(svg.querySelector(':scope > g[transform]'), 'rise');
+
+  // EDIT YOUR DETAILS HERE
+  const people = [
+    { name: 'MUSSIE WASIHUN',   phone: '+251- 912-39-38-95' },
+    { name: 'YEABSIRA YARED',   phone: '+251- 934-50-54-16' },
+    { name: 'EYOSIAS TESHOME', phone: '+251- 932-09-14-32 ' }
+  ].map(p => ({
+    ...p,
+    links: { Email: 'mailto:erstarchitects@gmail.com', LinkedIn: '#', Portfolio: '#' }
+  }));
+
+  const cards = document.createElement('section');
+  cards.className = 'cards';
+  cards.innerHTML = people.map((p, i) => `
+    <article class="card" style="--delay:${11.3 + i * .2}s">
+      
+      <h2>Ar.${p.name}</h2>
+      <a href="tel:${p.phone.replace(/\s/g, '')}">${p.phone}</a>
+      <ul>${Object.entries(p.links)
+        .map(([label, url]) => `<li><a href="${url}">${label}</a></li>`)
+        .join('')}</ul>
+    </article>`).join('');
+  canvas.appendChild(cards);
+})();
+</script>
+<!-- ERST social links: paste just before </body>, AFTER the add-on block -->
+<style>
+  .social {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    animation: card .7s ease-out 12.1s both;
+  }
+  .social a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid #9a9a9a;
+    background: #fff;
+    color: #3a3a3a;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .social a:hover, .social a:focus-visible { border-color: #fbbd62; background: #fef4e9; }
+  .social svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+
+  @media (max-height: 500px) { .social { margin-top: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .social { animation: none; } }
+
+  /* stops the old phone rule from squeezing the three cards */
+  @media (max-width: 600px) and (orientation: portrait) {
+    .cards { width: 92vw; gap: 14px; }
+  }
+</style>
+
+<script>
+(() => {
+  // PUT YOUR PAGE ADDRESSES HERE
+  const instagram = 'https://www.instagram.com/erst_.architects/';
+  const telegram  = 'https://t.me/YOUR_USERNAME';
+
+  const nav = document.createElement('nav');
+  nav.className = 'social';
+  nav.setAttribute('aria-label', 'Social media');
+  nav.innerHTML = `
+    <a href="${instagram}" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg>
+      Instagram
+    </a>
+    <a href="${telegram}" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.5L11 20l3-4 4 3zM9 13.5L21 4"/></svg>
+      Telegram
+    </a>`;
+  document.querySelector('.cards').appendChild(nav);
+})();
+</script>
+</body>
+</html>
