@@ -172,15 +172,7 @@
           fill="#fff" stroke="#6a6a6a" stroke-width="1"
           style="--start:3.5s; --time:.8s; --fill-at:4.1s"/>
 
-    <g fill="none" stroke="#ed1f27" stroke-opacity=".38" stroke-width="1">
-      <path class="draw" pathLength="1" d="M51.2 57.5 L230 57.5" style="--start:4.40s; --time:.6s"/>
-      <path class="draw" pathLength="1" d="M51.2 136.5 L230 136.5" style="--start:4.75s; --time:.6s"/>
-      <path class="draw" pathLength="1" d="M51.2 172 L230 172" style="--start:5.10s; --time:.6s"/>
-      <path class="draw" pathLength="1" d="M51.2 187.5 L230 187.5" style="--start:5.45s; --time:.6s"/>
-      <path class="draw" pathLength="1" d="M79.5 31 L79.5 208" style="--start:5.80s; --time:.6s"/>
-      <path class="draw" pathLength="1" d="M176.5 31 L176.5 208" style="--start:6.15s; --time:.6s"/>
-      <path class="draw" pathLength="1" d="M208.5 31 L208.5 208" style="--start:6.50s; --time:.6s"/>
-    </g>
+    
     </g>
 
     <!-- ERST ARCHITECTS, drawn as shapes so no font is needed -->
@@ -403,6 +395,13 @@
     </a>`;
   document.querySelector('.cards').appendChild(nav);
 })();
+</script>
+<script>
+  // Removes the 2.7-second gap left by the red lines
+  document.getAnimations().forEach(animation => {
+    const { delay } = animation.effect.getTiming();
+    if (delay >= 7000) animation.effect.updateTiming({ delay: delay - 2700 });
+  });
 </script>
 </body>
 </html>
